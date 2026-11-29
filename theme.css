@@ -739,3 +739,74 @@ body.theme-dark {
     --anim-duration-moderate: 0ms;
   }
 }
+
+/* Print and PDF export ---------------------------------------------------- */
+
+/* Obsidian renders exports through @media print. The entrance animation can
+   still be at opacity 0 in that snapshot, and light UI text can end up on a
+   white page when backgrounds are not printed. Use paper and ink here only. */
+
+/* stylelint-disable declaration-no-important -- Print rules must beat app print styles */
+
+@media print {
+  body.theme-dark {
+    --miasma-bg: #fff;
+    --miasma-bg-alt: #fff;
+    --miasma-bg-deep: #fff;
+    --miasma-bg-raised: #fff;
+    --miasma-hover: #f4f4ee;
+    --miasma-active: #eaeade;
+    --miasma-border: #d8d8cc;
+    --miasma-border-strong: #b6b6a8;
+    --miasma-fg: #1f1f1a;
+    --miasma-fg-soft: #45453d;
+    --miasma-fg-muted: #5c5c52;
+    --miasma-fg-faint: #6f6f64;
+    --miasma-olive: #78824b;
+    --miasma-olive-text: #4d5729;
+    --miasma-gold: #7a5a16;
+    --miasma-gold-bright: #6b4d10;
+    --miasma-green-text: #3f6b3f;
+    --miasma-orange-text: #8a4b22;
+    --miasma-red-text: #9b4b32;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #1f1f1a !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .print,
+  .print .markdown-preview-view,
+  .print .markdown-reading-view,
+  .print .workspace-leaf {
+    background: #fff !important;
+    color: #1f1f1a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print .markdown-preview-view mark {
+    color: #1f1f1a !important;
+    background: #f3e6ae !important;
+  }
+
+  .print .markdown-preview-view h1,
+  .print .markdown-preview-view .inline-title {
+    color: #6b4d10 !important;
+  }
+
+  .print .markdown-preview-view h2 {
+    color: #4d5729 !important;
+  }
+}
+
+/* stylelint-enable declaration-no-important */

@@ -40,6 +40,7 @@ The accent follows Obsidian's **Accent color** setting, so you can tweak it from
 - **Omarchy window logic.** The center pane has a thin frame, tabs have active-state outlines, the dock has visible icon buttons, and the status bar sits below as a panel — not a pile of floating cards.
 - **Functional motion.** Hover lifts, icon nudges, tab reveals, callout entrances and modal pop-ins are short and purposeful. `prefers-reduced-motion` and the **Disable interface motion** option turn them off.
 - **Focused writing.** A 740 px default line length, calm active-line tint, underlined links, dotted unresolved links, a quiet H1 rule and an olive H2 marker.
+- **Print-safe exports.** PDF export switches to ink on paper and disables entrance animations, so exported notes stay readable instead of coming out blank.
 - **Fast and offline.** No remote fonts, images or network requests.
 
 Only dark mode is supported, matching the original Miasma palette.
